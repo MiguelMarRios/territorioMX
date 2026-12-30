@@ -1,3 +1,7 @@
+# territorioMX 0.2.5
+
+* Cambia la licencia de MIT a AGPL-3. Para productos cerrados hay licencia comercial con el autor, y los nombres y logos no van incluidos: ver COMERCIAL.md.
+
 # territorioMX 0.2.4
 
 * El nombre lleva MX en mayúsculas: ahora es `library(territorioMX)`, antes `library(territoriomx)`. Las funciones son las mismas.

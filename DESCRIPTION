@@ -1,6 +1,6 @@
 Package: territorioMX
 Title: Limpiar, Validar y Completar Datos de Estados y Municipios de México
-Version: 0.2.4
+Version: 0.2.5
 Authors@R:
     person("Miguel Ángel", "Martínez Ríos", , "p42538@correo.uia.mx", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-6101-4663"))
@@ -10,7 +10,7 @@ Description: Herramientas para trabajar con datos de estados y municipios de
     nombres en claves geoestadísticas del INEGI y al revés, y completa tablas
     que sólo traen el municipio o la clave. Incluye el catálogo de los 2,469
     municipios del Censo de Población y Vivienda 2020.
-License: MIT + file LICENSE
+License: AGPL-3
 Language: es
 URL: https://github.com/MiguelMarRios/territorioMX
 BugReports: https://github.com/MiguelMarRios/territorioMX/issues

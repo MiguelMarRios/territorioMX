@@ -14,3 +14,4 @@
 ^tests/testthat/_problems$
 ^tests/testthat/testthat-problems\.rds$
 ^CITATION\.cff$
+^COMERCIAL\.md$
