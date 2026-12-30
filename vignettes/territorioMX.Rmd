@@ -1,0 +1,75 @@
+---
+title: "Primeros pasos con territorioMX"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Primeros pasos con territorioMX}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+options(cli.unicode = TRUE)
+```
+
+Casi cualquier base mexicana con estados o municipios trae nombres escritos a su manera: "DF", "EDOMEX", "Queretaro de Arteaga", "GUSTAVO A MADERO". Antes de unirla con otra tabla o con un mapa hay que dejarlos iguales. Este paquete hace eso y avisa de lo que no pudo resolver.
+
+```{r}
+library(territorioMX)
+```
+
+## Una tabla sucia
+
+```{r}
+encuesta <- data.frame(
+  entidad   = c("DF", "D.F.", "Edo. de Mexico", "EDOMEX", "Queretaro de Arteaga", "Q. Roo"),
+  municipio = c("GUSTAVO A MADERO", "Alvaro Obregon", "Naucalpan", "Ecatepec", "Queretaro", "Benito Juarez"),
+  hogares   = c(320, 210, 180, 400, 95, 60)
+)
+encuesta
+```
+
+## Revisar antes de cambiar
+
+`validar_estados()` y `validar_municipios()` sólo miran y cuentan qué tipo de problemas hay.
+
+```{r}
+validar_estados(encuesta$entidad)
+```
+
+## Limpiar
+
+```{r}
+limpiar_estados(encuesta$entidad)
+```
+
+Con los municipios conviene dar el estado. En México hay 229 municipios que comparten nombre con otro, y sin estado no hay forma de saber de cuál se habla:
+
+```{r}
+limpiar_municipios("Benito Juarez")
+limpiar_municipios("Benito Juarez", estado = c("Quintana Roo"))
+```
+
+## Completar la tabla
+
+`completar_territorio()` encuentra las columnas por su nombre, limpia y agrega las claves del INEGI:
+
+```{r}
+completa <- completar_territorio(encuesta, poblacion = TRUE)
+completa
+```
+
+La columna `cvegeo` es la clave geoestadística de cinco dígitos: con ella se une la tabla a cualquier otra fuente del INEGI o a un mapa municipal.
+
+## Claves que perdieron el cero
+
+Excel y `read.csv()` convierten `"09015"` en `9015`. `formatear_cvegeo()` lo regresa:
+
+```{r}
+formatear_cvegeo(c(9015, 1001, "15106"))
+as_nombre_municipio(c(9015, 1001, 15106))
+```
+
+## Convenciones
+
+Las columnas que agrega el paquete siguen al INEGI: `cve_ent` (dos dígitos), `cve_mun` (tres dígitos dentro del estado) y `cvegeo` (cinco dígitos, la unión de ambas). Los nombres van en `nombre_estado` y `nombre_municipio`.

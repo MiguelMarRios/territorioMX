@@ -1,0 +1,21 @@
+url: https://miguelmarrios.github.io/territorioMX/
+lang: es
+template:
+  bootstrap: 5
+  bslib:
+    bg: "#FFFFFF"
+    fg: "#2F3A33"
+    primary: "#5E7148"
+    navbar-bg: "#5E7148"
+    base_font: {google: "Source Sans 3"}
+    heading_font: {google: "Source Serif 4"}
+reference:
+- title: Limpiar y revisar
+  desc: Corrigen nombres o avisan de sus problemas
+  contents: [limpiar_estados, limpiar_municipios, validar_estados, validar_municipios]
+- title: Completar tablas
+  contents: [completar_territorio]
+- title: Claves y conversiones
+  contents: [claves, convertir, nombres_estados]
+- title: Catálogos
+  contents: [estados, municipios, cambios_municipales, a_municipios_2020]

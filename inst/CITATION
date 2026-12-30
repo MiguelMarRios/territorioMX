@@ -1,0 +1,8 @@
+bibentry(
+  bibtype = "Manual",
+  title = "territorioMX: Limpiar, validar y completar datos de estados y municipios de M\u00e9xico",
+  author = person("Miguel \u00c1ngel", "Mart\u00ednez R\u00edos"),
+  year = "2026",
+  note = paste("Paquete de R, versi\u00f3n", meta$Version),
+  url = "https://github.com/MiguelMarRios/territorioMX"
+)

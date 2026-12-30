@@ -1,0 +1,30 @@
+test_that("completar_territorio agrega las columnas que faltan", {
+  d <- data.frame(alcaldia = c("Iztapalapa", "COYOACAN"), entidad = "Ciudad de Mexico", hogares = c(120, 85))
+  r <- completar_territorio(d, mensajes = FALSE)
+  expect_equal(names(r)[1:5], c("cve_ent", "nombre_estado", "cve_mun", "cvegeo", "nombre_municipio"))
+  expect_equal(r$cvegeo, c("09007", "09003"))
+  expect_equal(r$hogares, d$hogares)
+  expect_message(completar_territorio(d), "Columnas agregadas")
+})
+test_that("la clave tiene preferencia y la población es opcional", {
+  r <- completar_territorio(data.frame(clave = c(15106, 9015)), clave = "clave", poblacion = TRUE, mensajes = FALSE)
+  expect_equal(r$nombre_municipio, c("Toluca", "Cuauht\u00e9moc"))
+  expect_true(all(r$poblacion > 0))
+  r <- completar_territorio(data.frame(cvegeo = "09015", municipio = "otro"), mensajes = FALSE)
+  expect_equal(r$nombre_municipio, "Cuauht\u00e9moc")
+})
+test_that("una tabla de estados recibe datos de estado", {
+  r <- completar_territorio(data.frame(estado = c("DF", "Jalisco"), x = 1:2), poblacion = TRUE, mensajes = FALSE)
+  expect_equal(names(r), c("cve_ent", "nombre_estado", "poblacion", "estado", "x"))
+  expect_equal(r$cve_ent, c("09", "14"))
+})
+test_that("los errores de entrada son claros", {
+  expect_error(completar_territorio(1:3), "data frame")
+  expect_error(completar_territorio(data.frame(a = 1)), "No encontr")
+  expect_error(completar_territorio(data.frame(a = 1), municipio = "b"), "no est")
+})
+test_that("conserva el tipo tibble", {
+  skip_if_not_installed("tibble")
+  r <- completar_territorio(tibble::tibble(municipio = "Toluca", estado = "Edomex"), mensajes = FALSE)
+  expect_s3_class(r, "tbl_df")
+})

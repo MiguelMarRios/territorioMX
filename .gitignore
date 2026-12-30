@@ -1,0 +1,10 @@
+.Rproj.user
+.Rhistory
+.RData
+docs/
+*.Rcheck/
+*.tar.gz
+inst/doc
+Rplots.pdf
+tests/testthat/_problems/
+testthat-problems.rds

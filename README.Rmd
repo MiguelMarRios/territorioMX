@@ -1,0 +1,99 @@
+---
+output: github_document
+---
+
+<!-- README.md is generated from README.Rmd. Edit that file. -->
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+options(cli.unicode = TRUE, cli.num_colors = 1)
+```
+
+# territorioMX <a href="https://github.com/MiguelMarRios/territorioMX"><img src="man/figures/logo.png" align="right" height="139" alt="territorioMX" /></a>
+
+English | [Español](README.es.md)
+
+<!-- badges: start -->
+[![R-CMD-check](https://github.com/MiguelMarRios/territorioMX/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/MiguelMarRios/territorioMX/actions/workflows/R-CMD-check.yaml)
+<!-- badges: end -->
+
+Cleans, checks and completes data on Mexican states and municipalities.
+
+Almost every Mexican dataset spells place names its own way: "DF", "EDOMEX", "Queretaro de Arteaga", "GUSTAVO A MADERO". They have to match before you can join them to another table or a map, and that is usually done by hand, state by state. This package does it for you and tells you what it changed and what it could not resolve.
+
+Function names, messages and documentation are in Spanish.
+
+## Installation
+
+```r
+# install.packages("pak")
+pak::pak("MiguelMarRios/territorioMX")
+```
+
+## How it works
+
+```{r}
+library(territorioMX)
+
+limpiar_estados(c("DF", "edomex", "QUERETARO", "Veracruz de Ignacio de la Llave", "Michoacan", "Narnia"))
+```
+
+For municipalities, give the state too: 229 municipalities in Mexico share their name with another one. Seven are called "Benito Juárez".
+
+```{r}
+limpiar_municipios(c("CUAUHTEMOC", "Gustavo A Madero", "Alvaro Obregon", "Iztapalpa"), estado = "CDMX")
+```
+
+`completar_territorio()` finds the columns by name, cleans them and adds the INEGI codes:
+
+```{r}
+encuesta <- data.frame(
+  entidad = c("DF", "Edo. de Mexico", "EDOMEX", "Q. Roo"),
+  municipio = c("GUSTAVO A MADERO", "Naucalpan", "Ecatepec", "Benito Juarez"),
+  hogares = c(320, 180, 400, 60)
+)
+completar_territorio(encuesta)
+```
+
+And if Excel dropped the leading zeros from your codes:
+
+```{r}
+formatear_cvegeo(c(9015, 1001, "15106"))
+```
+
+## Functions
+
+| To | Use |
+|---|---|
+| Fix names | `limpiar_estados()`, `limpiar_municipios()` |
+| Check without changing | `validar_estados()`, `validar_municipios()` |
+| Complete a table | `completar_territorio()` |
+| Repair codes | `formatear_cvegeo()`, `formatear_cve_ent()`, `es_cvegeo()`, `es_cve_ent()` |
+| Go from name to code and back | `as_cvegeo()`, `as_cve_ent()`, `as_nombre_municipio()`, `as_nombre_estado()` |
+| Look up | `nombres_estados()`, `nombres_municipios()`, `ubicar_municipios()` |
+| Bring 2025 codes to the 2020 geography | `a_municipios_2020()` |
+| Reference tables | `estados`, `municipios`, `cambios_municipales` |
+
+## How well it works
+
+Taking the 2,469 municipalities in the catalog, stripping accents, changing the case and deleting one random letter from each name, `limpiar_municipios()` with the state recovers 99.6% and assigns none to the wrong municipality. What it does not recognize it leaves as `NA` and reports: better that than a wrong join.
+
+## Sources
+
+Catalog of the 2,469 municipalities in INEGI's 2020 Census, taken from Diego Valle-Jones's [mxmaps](https://github.com/diegovalle/mxmaps) package. The nine municipalities created since then are in `cambios_municipales`, with the municipality each one came from.
+
+The idea and the style come from [territorial](https://bastianolea.github.io/territorial/), Bastián Olea Herrera's package for the communes and regions of Chile.
+
+## Citation
+
+```r
+citation("territorioMX")
+```
+
+## Credit
+
+Created by Miguel Ángel Martínez Ríos ([ORCID 0000-0002-6101-4663](https://orcid.org/0000-0002-6101-4663)). It is free to use, adapt and share, also in paid work, under the MIT licence, which requires keeping the author’s copyright notice in any copy. If you use it in an article, report, map, class or news story, please credit it:
+
+> Martínez Ríos, M. Á. (2026). *territorioMX: Corrige nombres y claves de estados y municipios de México* (version 0.2.4). https://github.com/MiguelMarRios/territorioMX
+
+Cite the institution that produced the data too.

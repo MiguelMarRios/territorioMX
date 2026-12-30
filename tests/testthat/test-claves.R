@@ -1,0 +1,41 @@
+test_that("las claves recuperan el cero perdido", {
+  expect_equal(formatear_cvegeo(c(9015, 1001, "15106")), c("09015", "01001", "15106"))
+  expect_equal(formatear_cve_ent(c(9, "9", "09")), c("09", "09", "09"))
+  expect_equal(formatear_cvegeo(factor("9015")), "09015")
+})
+test_that("las claves que no existen quedan como NA y se avisa", {
+  expect_message(r <- formatear_cvegeo(c("09999", "abc", 1.5, -3)), "no existe")
+  expect_true(all(is.na(r)))
+  expect_message(expect_equal(formatear_cve_ent(33), NA_character_))
+  expect_silent(formatear_cve_ent(33, mensajes = FALSE))
+  expect_equal(formatear_cvegeo(NA), NA_character_)
+  expect_equal(es_cvegeo(c("09015", "99999", NA)), c(TRUE, FALSE, FALSE))
+  expect_equal(es_cve_ent(c(1, 32, 0)), c(TRUE, TRUE, FALSE))
+})
+test_that("el catálogo está completo", {
+  expect_equal(nrow(municipios), 2469)
+  expect_equal(nrow(estados), 32)
+  expect_equal(sum(municipios$cve_ent == "09"), 16)
+  expect_false(anyDuplicated(municipios$cvegeo) > 0)
+  expect_true(all(paste0(municipios$cve_ent, municipios$cve_mun) == municipios$cvegeo))
+  expect_equal(sum(estados$poblacion), sum(municipios$poblacion))
+})
+
+test_that("a_municipios_2020 lleva municipios nuevos a su origen", {
+  expect_equal(a_municipios_2020(c("09007", "24059", "12083"), mensajes = FALSE), c("09007", "24028", "12012"))
+  expect_message(a_municipios_2020("25020"), "m\u00e1s de un municipio")
+  expect_equal(a_municipios_2020("25020", mensajes = FALSE), "25001")
+  expect_equal(a_municipios_2020("02007", mensajes = FALSE), "02002")
+  expect_true(all(tapply(cambios_municipales$pct_superficie, cambios_municipales$cvegeo_nuevo, sum) == 100))
+  expect_true(all(cambios_municipales$cvegeo_origen %in% municipios$cvegeo))
+  expect_false(any(cambios_municipales$cvegeo_nuevo %in% municipios$cvegeo))
+})
+
+test_that("los nombres repetidos se resuelven igual que uno por uno, sin perder el orden", {
+  x <- c("TOLUCA", "Benito Juarez", NA, "TOLUCA", "Benito Juarez", "Narnia", "Benito Juarez")
+  e <- c("Edomex", "Q. Roo", "CDMX", "Edomex", "CDMX", "CDMX", NA)
+  a <- limpiar_municipios(x, e, "clave", mensajes = FALSE)
+  b <- vapply(seq_along(x), function(i) limpiar_municipios(x[i], e[i], "clave", mensajes = FALSE), "")
+  expect_equal(a, b)
+  expect_equal(a[c(1, 2, 4, 5)], c("15106", "23005", "15106", "09014"))
+})

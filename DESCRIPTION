@@ -1,0 +1,25 @@
+Package: territorioMX
+Title: Limpiar, Validar y Completar Datos de Estados y Municipios de México
+Version: 0.2.4
+Authors@R:
+    person("Miguel Ángel", "Martínez Ríos", , "p42538@correo.uia.mx", role = c("aut", "cre"),
+           comment = c(ORCID = "0000-0002-6101-4663"))
+Description: Herramientas para trabajar con datos de estados y municipios de
+    México. Corrige nombres mal escritos, sin acentos o con abreviaturas,
+    distingue municipios que se llaman igual en distintos estados, convierte
+    nombres en claves geoestadísticas del INEGI y al revés, y completa tablas
+    que sólo traen el municipio o la clave. Incluye el catálogo de los 2,469
+    municipios del Censo de Población y Vivienda 2020.
+License: MIT + file LICENSE
+Language: es
+URL: https://github.com/MiguelMarRios/territorioMX
+BugReports: https://github.com/MiguelMarRios/territorioMX/issues
+Depends: R (>= 4.1.0)
+Imports: cli (>= 3.4.0), utils
+Suggests: knitr, rmarkdown, testthat (>= 3.0.0), tibble, withr
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+Encoding: UTF-8
+LazyData: true
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.0
