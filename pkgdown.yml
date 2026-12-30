@@ -3,7 +3,7 @@ pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   territorioMX: territorioMX.html
-last_built: 2026-12-30T00:53Z
+last_built: 2026-12-30T02:35Z
 urls:
   reference: https://miguelmarrios.github.io/territorioMX/reference
   article: https://miguelmarrios.github.io/territorioMX/articles
